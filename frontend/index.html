@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic Workflow Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <h1>Agentic Workflow Builder</h1>
+            </div>
+            <div class="header-actions">
+                <span id="connectionStatus" class="connection-status">● Connected</span>
+                <button class="btn btn-icon" onclick="showApiSettings()" title="API Settings">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button onclick="showTab('builder')" id="tab-builder" class="tab-btn active">
+                Workflow Builder
+            </button>
+            <button onclick="showTab('runs')" id="tab-runs" class="tab-btn">
+                Execution History
+            </button>
+        </div>
+
+        <!-- Builder Tab -->
+        <div id="builderTab">
+            <!-- Workflow Header -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="card-body">
+                    <div class="workflow-header">
+                        <div class="workflow-name-input">
+                            <label class="form-label">Workflow Name</label>
+                            <input type="text" id="workflowName" class="form-input" placeholder="My Awesome Workflow">
+                        </div>
+                        <div class="workflow-actions">
+                            <button onclick="newWorkflow()" class="btn btn-secondary">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                New
+                            </button>
+                            <button onclick="saveWorkflow()" class="btn btn-secondary">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                                </svg>
+                                Save
+                            </button>
+                            <button onclick="showLoadModal()" class="btn btn-secondary">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                </svg>
+                                Load
+                            </button>
+                            <button onclick="runWorkflow()" id="runBtn" class="btn btn-success">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Run Workflow
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Steps Container -->
+            <div id="stepsContainer">
+                <!-- Steps will be rendered here -->
+            </div>
+
+            <!-- Add Step Button -->
+            <button onclick="addStep()" class="add-step-btn">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Add Step
+            </button>
+        </div>
+
+        <!-- Runs Tab -->
+        <div id="runsTab" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h2 style="font-weight: 600;">Execution History</h2>
+                </div>
+                <div id="runsContainer">
+                    <!-- Runs will be listed here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Execution Modal -->
+    <div id="executionModal" class="modal-overlay">
+        <div class="modal modal-fullscreen">
+            <div class="modal-header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <h2 class="modal-title">Workflow Execution</h2>
+                    <span id="executionStatus" class="status-badge running">Running</span>
+                </div>
+                <button class="btn btn-icon" onclick="closeModal('executionModal')">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="execution-container">
+                <!-- Steps Progress -->
+                <div class="execution-sidebar">
+                    <h3 style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">Steps Progress</h3>
+                    <div id="executionSteps">
+                        <!-- Execution steps will be shown here -->
+                    </div>
+                </div>
+                <!-- Execution Logs -->
+                <div class="execution-main">
+                    <div style="padding: 1rem; border-bottom: 1px solid var(--border-color);">
+                        <h3 style="font-size: 0.875rem; color: var(--text-secondary);">Execution Logs</h3>
+                    </div>
+                    <div id="executionLogs" class="execution-logs">
+                        <!-- Logs will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Workflow Modal -->
+    <div id="loadModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Load Workflow</h2>
+                <button class="btn btn-icon" onclick="closeModal('loadModal')">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" style="max-height: 400px; overflow-y: auto;">
+                <div id="savedWorkflows">
+                    <!-- Saved workflows will be listed here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('loadModal')" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Settings Modal -->
+    <div id="apiSettingsModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">API Settings</h2>
+                <button class="btn btn-icon" onclick="closeModal('apiSettingsModal')">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Backend API URL</label>
+                    <input type="text" id="apiEndpoint" class="form-input" value="http://localhost:8000">
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 1rem;">
+                    The Unbound API key is configured in the backend's config.py file.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('apiSettingsModal')" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step Response Modal -->
+    <div id="responseModal" class="modal-overlay">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title" id="responseModalTitle">Step Response</h2>
+                <button class="btn btn-icon" onclick="closeModal('responseModal')">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <pre id="responseModalContent" style="white-space: pre-wrap; font-size: 0.875rem; color: var(--text-secondary);"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
